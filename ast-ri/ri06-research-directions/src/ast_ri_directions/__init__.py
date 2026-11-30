@@ -1,5 +1,6 @@
-"""AST-RI RI-06: bounded theoretical-physics research-direction proposals."""
+"""AST-RI RI-06: bounded theoretical-physics research proposals and conjectures."""
 
+from .conjectures import ConjectureBrief, ConjectureCandidate, ConjectureGenerator
 from .generator import ModelBackend, ModelBackendError, OllamaChatModel, ResearchDirectionGenerator
 from .models import (
     AssumptionInput,
@@ -13,6 +14,9 @@ from .models import (
 
 __all__ = [
     "AssumptionInput",
+    "ConjectureBrief",
+    "ConjectureCandidate",
+    "ConjectureGenerator",
     "EvidenceExcerpt",
     "ModelBackend",
     "ModelBackendError",
