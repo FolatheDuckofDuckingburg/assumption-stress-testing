@@ -138,7 +138,33 @@ The Milne factor tau^3 d tau consequently contributes a factor proportional to t
 \propto\sqrt\rho.
 \]
 
-This gives a positive lower bound of order sqrt(rho) for events in a fixed interior subregion. The finite diamond also bounds the available null displacement, giving an upper bound of the same order. Subject to making these bounds uniform in the chosen interior subregion, the expected degree averaged over a fixed positive-volume bulk subset is therefore Theta(sqrt(N)).
+This can be made into a bulk-average scaling bound. Let D_{T/2} be the concentric causal diamond of duration T/2; it occupies exactly 1/16 of the 4-volume of D_T. For every x in D_{T/2}, the triangle inequality gives
+
+\[
+|t_x+\Delta t|+|\mathbf x+\Delta\mathbf x|
+\leq |t_x|+|\mathbf x|+\Delta t+|\Delta\mathbf x|
+< T/4+\lambda,
+\]
+
+where lambda = tau exp(chi) = Delta t + |Delta x|. Thus every future null displacement with lambda <= T/8 remains inside D_T, in every angular direction. For tau sufficiently small, the allowed rapidity range is chi <= log(T/(8 tau)), and the hyperbolic volume is bounded below by a positive constant times T^2/tau^2. This gives a uniform lower bound
+
+\[
+\Lambda_+(x)\geq c\,\rho T^2
+\int_0^{T/(8e^2)}\tau e^{-\rho\pi\tau^4/24}\,d\tau
+=\Omega(T^2\sqrt{\rho})
+\]
+
+for all x in D_{T/2}. Since this subdiamond contains a fixed positive fraction of the sprinkling, the average outdegree over the whole diamond is at least of order sqrt(rho).
+
+For the upper bound, any two points in D_T have Delta t < T and |Delta x| < T, so lambda < 2T. The corresponding rapidity cutoff is at most log(2T/tau). Its hyperbolic volume is O(T^2/tau^2) at small tau. Substitution into the link-intensity integral gives O(T^2 sqrt(rho)); the remaining bounded-rapidity contribution is O(1). Therefore the average in-degree, out-degree, and total degree over the fixed diamond are all
+
+\[
+\boxed{\Theta(\sqrt{\rho})=\Theta(\sqrt N)}
+\]
+
+in the fixed-volume continuum limit. Consequently the expected number of Hasse edges is Theta(N^(3/2)), not O(N), in this limit.
+
+The argument concerns the asymptotic Poisson process. Conditioning on exactly N points gives the binomial empty-interval probability (1 - V_I/V_D)^(N-2), which has the same exponential limit for the link intervals V_I=O(1/rho) that dominate the integral.
 
 The exact bulk-averaged coefficient remains to be derived. The central-event coefficient must not be substituted for it.
 
