@@ -188,6 +188,10 @@ Evaluation sets must include negative cases where the correct result is that no 
 - Add carefully scoped symbolic or numerical checks.
 - Validate against known limiting cases and independent calculations.
 
+### RI-05 — Provenance-preserving derivation records
+- Represent ordered derivation steps, premises, transformations, and dependencies.
+- Validate provenance and dependency structure; transformation verification remains a separate capability.
+
 ### RI-06 — Controlled research-direction exploration
 - Generate candidate questions from reviewed evidence maps.
 - Require human review and explicit novelty checks.
@@ -220,12 +224,12 @@ This specification is part of the AST repository and is distributed under the re
 | RI-01 | Literature source registry and metadata connectors | Bibliographic metadata and source identity; no full-text ingestion or truth verification |
 | RI-02 | Provenance-preserving claim and equation candidate extraction | Candidate extraction only; human review remains required |
 | RI-03 | Evidence-linked stress-test reports | Report integrity and referential checks; not a physics engine |
-| RI-04 | Conservative symbolic identity checking | Exact rational-function identities and bounded rational counterexample search for a restricted arithmetic grammar |
+| RI-04 | Conservative symbolic and differential verification | Exact rational-function identities, bounded rational counterexample search, and formal derivatives for a restricted arithmetic grammar |
 | RI-05 | Provenance-preserving derivation records | Ordered premise/step records and dependency validation; transformations are not yet verified |
 
 ### RI-04 — Symbolic identity checking
 
-The RI-04 package is in `ri04-symbolic-verification/`. It accepts a deliberately limited arithmetic syntax, records source/equation provenance and denominator-domain restrictions, and distinguishes exact symbolic identity, an exact rational counterexample, and an undetermined result. The bounded sample search never promotes a failure to find a counterexample into proof.
+The RI-04 package is in `ri04-symbolic-verification/`. It accepts a deliberately limited arithmetic syntax, records source/equation provenance and denominator-domain restrictions, and distinguishes exact symbolic identity, an exact rational counterexample, and an undetermined result. It also checks claimed formal derivatives against exact symbolic differentiation. The bounded sample search never promotes a failure to find a counterexample into proof.
 
 ### RI-05 — Derivation records
 
@@ -233,7 +237,7 @@ The RI-05 package is in `ri05-derivation-records/`. It records premises, ordered
 
 ## Longer-term autonomy roadmap
 
-The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. That capability is not implemented by RI-01 through RI-04. Planned research stages include:
+The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. That capability is not implemented by RI-01 through RI-05. Planned research stages include:
 
 - **RI-06 — Controlled research-direction exploration:** generate candidate questions from reviewed theoretical-physics evidence maps and require explicit novelty checks.
 - **RI-07 — Bounded conjecture generation:** generate candidate mathematical statements from reviewed theoretical-physics problems and mark them as conjectures.

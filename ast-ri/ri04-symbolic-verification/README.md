@@ -53,3 +53,26 @@ print(result.status.value)  # symbolically_identical
 - The checker does not prove that the source equation was transcribed correctly.
 - Symbolic simplification is delegated to SymPy; results record the installed version and should be independently reviewed for consequential work.
 - No claim of novelty, physical validity, or discovery follows from a successful identity check.
+
+
+## Exact differentiation checks
+
+RI-04 also exposes `check_derivative_identity` for formal derivatives of expressions in the same restricted arithmetic grammar.
+
+```python
+from ast_ri_symbolic import check_derivative_identity
+
+result = check_derivative_identity(
+    "x**3",
+    "3*x**2",
+    variable="x",
+    equation_id="eq_from_ri02",
+    source_id="src_from_ri01",
+    locator="Section 3, equation 8",
+)
+print(result.status.value)  # symbolically_identical
+```
+
+The checker differentiates the supplied expression symbolically, compares the result with the claimed derivative by exact rational-function cancellation, and can search for exact rational counterexamples. It records the source identifiers, locator, input digest, expected derivative, domain restrictions, and SymPy version. A bounded search that finds no disagreement returns `undetermined`, not proof.
+
+The derivative adapter is still limited to the accepted arithmetic grammar. It does not support trigonometric, exponential, logarithmic, implicit, partial, or tensor calculus, nor does it verify boundary conditions or physical interpretation.
