@@ -7,9 +7,9 @@
 
 ## Mission
 
-AST-RI is an AI-assisted research system for theoretical physics. It is intended to help a researcher inspect the assumptions, mathematical arguments, claims, and open problems found in theoretical-physics literature; trace those items to their sources; and systematically investigate whether a proposed line of reasoning is mathematically and physically defensible.
+AST-RI is a developing AI-assisted research system for theoretical physics. Its long-term ambition is to formulate research questions, generate mathematical conjectures, derive consequences, search for counterexamples, and coordinate progressively more autonomous theoretical investigations.
 
-AST-RI is a research-support tool, not an autonomous physicist. It must not present generated ideas as discoveries, proofs, established results, or physically true claims without the corresponding verification.
+The current implementation is research infrastructure, not an autonomous physicist. It must not present generated ideas as discoveries, proofs, established results, or physically true claims without the corresponding verification.
 
 ## Scope
 
@@ -206,10 +206,10 @@ Evaluation sets must include negative cases where the correct result is that no 
 - Record domain assumptions, undefined sample points, search completeness, and counterexample witnesses.
 - Never interpret a finite search without a counterexample as proof.
 
-### RI-07 — Bounded conjecture generation
-- Formulate candidate mathematical statements from reviewed proposals.
-- Require explicit hypotheses, domain, proof strategy, counterexample strategy, boundary cases, and correspondence checks.
-- Keep all candidates unproven, machine-unchecked, and novelty-unassessed until separately validated.
+### RI-09 — Human-gated discovery orchestration
+- Coordinate research-direction generation, conjecture generation, and bounded falsification.
+- Require researcher-supplied mathematical context and admissible sample domains.
+- Preserve pending states, provenance, and explicit epistemic limitations.
 
 ## Initial technical strategy
 
@@ -244,6 +244,8 @@ This specification is part of the AST repository and is distributed under the re
 | RI-06 | Bounded research-direction generation | Local-model proposals grounded in reviewed evidence; all proposals remain unverified and novelty-unassessed |
 | RI-07 | Bounded conjecture generation | Mathematical conjecture candidates with explicit hypotheses, proof/falsification plans, and no proof or novelty claim |
 | RI-08 | Bounded exact-rational falsification | Finite-grid counterexample search with exact rational arithmetic; no proof from a negative search |
+| RI-09 | Human-gated discovery orchestration | Coordinates proposal, conjecture, and falsification stages with explicit human input gates |
+| RI-10 | Counterexample-guided conjecture refinement | Uses exact counterexamples to suggest revisions while preserving human approval and unverified status |
 
 ### RI-04 — Symbolic identity checking
 
@@ -261,11 +263,23 @@ The RI-06 package is in `ri06-research-directions/`. It uses a replaceable model
 
 RI-07 adds a structured conjecture-candidate stage to the RI-06 package. Candidates include hypotheses, domain, proof strategy, counterexample strategy, boundary cases, and correspondence checks. Their status remains unproven, their formal expressions are not machine-checked, and novelty remains unassessed.
 
+### RI-08 — Bounded exact-rational falsification
+
+The RI-08 package is in `ri08-falsification/`. It searches declared finite rational grids for counterexamples to supported arithmetic equalities and inequalities. It distinguishes counterexamples, exhaustive finite searches without counterexamples, incomplete searches, and grids with no valid points. A negative search never proves a conjecture.
+
+### RI-09 — Human-gated discovery orchestration
+
+The RI-09 package is in `ri09-discovery-orchestration/`. It coordinates proposal, conjecture, and falsification stages while requiring researchers to supply mathematical context and admissible sample domains. It preserves pending states and provenance and has no `discovery_confirmed` or `theorem_proved` status.
+
+### RI-10 — Counterexample-guided conjecture refinement
+
+The RI-10 package is in `ri10-conjecture-refinement/`. It supplies exact counterexample context to a model and validates proposed revisions against the original conjecture's evidence and assumption references. It independently re-runs the counterexample search before accepting the input record. Revision suggestions remain unverified, not machine-checked, and pending human review.
+
 ## Longer-term autonomy roadmap
 
-The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. Full autonomous proof, comprehensive falsification, physical validation, and discovery orchestration are not implemented by RI-01 through RI-08. The next planned stage is:
+The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. RI-01 through RI-10 provide infrastructure for proposal generation, bounded falsification, and counterexample-guided revision, not autonomous proof or physical validation. The next planned stage is:
 
-- **RI-09 — Discovery orchestration:** manage iterative question generation, derivation, testing, literature comparison, and human review.
+- **RI-11 — Autonomous investigation loops:** iteratively generate and refine conjectures, select theory-appropriate mathematical tools, seek proofs and counterexamples, compare with literature, and request human review at defined decision gates.
 
 A candidate becomes a mathematical result only when its proof or counterexample is established under stated premises. A mathematical result becomes a physical discovery only after its interpretation, correspondence with established physics, and relevant empirical implications have been assessed. Novelty requires a separate literature review. The system must retain abstention and uncertainty states throughout.
 
