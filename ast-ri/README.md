@@ -226,6 +226,7 @@ This specification is part of the AST repository and is distributed under the re
 | RI-03 | Evidence-linked stress-test reports | Report integrity and referential checks; not a physics engine |
 | RI-04 | Conservative symbolic and differential verification | Exact rational-function identities, bounded rational counterexample search, and formal derivatives for a restricted arithmetic grammar |
 | RI-05 | Provenance-preserving derivation records | Ordered premise/step records and dependency validation; transformations are not yet verified |
+| RI-06 | Bounded research-direction generation | Local-model proposals grounded in reviewed evidence; all proposals remain unverified and novelty-unassessed |
 
 ### RI-04 — Symbolic identity checking
 
@@ -235,9 +236,13 @@ The RI-04 package is in `ri04-symbolic-verification/`. It accepts a deliberately
 
 The RI-05 package is in `ri05-derivation-records/`. It records premises, ordered derivation steps, dependencies, assumptions, verification states, conclusion steps, and limitations. The validator checks provenance and dependency structure; it does not execute or verify mathematical transformations.
 
+### RI-06 — Bounded research-direction generation
+
+The RI-06 package is in `ri06-research-directions/`. It uses a replaceable model backend (with a loopback-only Ollama adapter) to propose theoretical-physics questions from reviewed evidence and declared assumptions. Proposal references are checked against the supplied brief. Every output remains an unverified proposal, novelty is not assessed, and a separate literature review is mandatory.
+
 ## Longer-term autonomy roadmap
 
-The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. That capability is not implemented by RI-01 through RI-05. Planned research stages include:
+The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. Full autonomous proof, falsification, physical validation, and discovery orchestration are not implemented by RI-01 through RI-06. Planned research stages include:
 
 - **RI-06 — Controlled research-direction exploration:** generate candidate questions from reviewed theoretical-physics evidence maps and require explicit novelty checks.
 - **RI-07 — Bounded conjecture generation:** generate candidate mathematical statements from reviewed theoretical-physics problems and mark them as conjectures.
