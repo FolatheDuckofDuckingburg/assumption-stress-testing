@@ -107,6 +107,89 @@ For repeated independent two-event experiments, the Bernoulli Fisher information
 
 This value applies only to independent two-event experiments. It must not be multiplied by the number of pairs in a single `N`-event causal set: pairwise relations within one causal set are dependent.
 
+## Full n-event result for the uv perturbation
+
+The two-event calculation extends exactly to any fixed sample size n. At epsilon=0, the u- and v-coordinate ranks are independent uniform permutations. Let pi be the relative permutation: after sorting the events by u, pi(k) is the rank of the corresponding v-coordinate.
+
+For the joint density of n events, the score at zero, conditional on pi, is
+
+\[
+s(\pi)=2\left[
+\frac{\sum_{k=1}^{n} k\,\pi(k)}{(n+1)^2}
+-\frac n4
+\right].
+\]
+
+A key point is that the rank-product sum is determined by the unlabelled causal-order poset P, even though the individual coordinate ranks are not observed.
+
+For an element x in P, let d^-(x) be its number of strict predecessors, q(x) its number of incomparable elements, and let a_3(P) be the number of three-element antichains. Then
+
+\[
+\sum_{k=1}^{n} k\,\pi(k)
+=
+\sum_{x\in P}(d^-(x)+1)^2
++
+\sum_{x\in P}(d^-(x)+1)q(x)
++
+a_3(P).
+\]
+
+**Proof sketch.** In a realizer consisting of two total orders, write a(x) and b(x) for the numbers of elements incomparable with x that precede x in the first and second total orders. Every incomparable pair is reversed between the two orders, so a(x)+b(x)=q(x). The two ranks of x are therefore d^-(x)+1+a(x) and d^-(x)+1+b(x). Multiplying and summing gives the first two terms above plus sum_x a(x)b(x). Each product counts pairs of incomparable elements on opposite sides of x in the two orders; these are exactly the three-element antichains, each counted once. Hence the statistic is an isomorphism invariant of the causal-order poset.
+
+For a uniform random permutation,
+
+\[
+\operatorname{Var}\!\left(\sum_{k=1}^{n}k\pi(k)\right)
+=\frac{n^2(n-1)(n+1)^2}{144}.
+\]
+
+Consequently, the Fisher information in the observed causal-order poset for this one-parameter perturbation is exactly
+
+\[
+\boxed{\mathcal I_n(0)=
+\frac{n^2(n-1)}{36(n+1)^2}.}
+\]
+
+This is an exact local result for the selected metric family. It does not establish a global distance on spacetime geometries, a general finite-sample reconstruction bound, or an empirical quantum-gravity prediction.
+
+## Higher polynomial modes: exact finite enumeration
+
+To test whether the same order-only sufficiency extends to more general local conformal perturbations, the code enumerates the six-mode family
+
+\[
+f_{ab}(u,v)=u^a v^b,\qquad
+(a,b)\in\{(1,1),(2,1),(1,2),(2,2),(3,1),(1,3)\}.
+\]
+
+For each relative permutation, the score component is
+
+\[
+s_{ab}(\pi)=2\left[
+\sum_{k=1}^{n}
+\frac{(k)^{\overline a}}{(n+1)^{\overline a}}
+\frac{(\pi(k))^{\overline b}}{(n+1)^{\overline b}}
+-\frac{n}{(a+1)(b+1)}
+\right],
+\]
+
+where x^(overline r)=x(x+1)...(x+r-1) is the rising factorial. For a causal-order poset, its score is the average over all relative permutations that induce that poset. The Fisher matrix is computed exactly over rational numbers.
+
+| Events n | Unlabelled 2D posets | Fisher-matrix rank |
+|---:|---:|---:|
+| 2 | 2 | 1 |
+| 3 | 5 | 3 |
+| 4 | 16 | 4 |
+| 5 | 63 | 4 |
+| 6 | 315 | 4 |
+
+For n=4,5,6, the two null directions in this basis are the reflection-odd differences u²v-uv² and u³v-uv³. These are expected because exchanging u and v is a spatial reflection of the square domain and leaves the unlabelled causal-order data unchanged. At n=3, exhaustive enumeration finds one additional local degeneracy in this finite six-mode family.
+
+These are exact finite enumerations, not Monte Carlo estimates. They are not yet a proof that the rank remains four for every n>=4, nor a claim that the six-mode family captures all physically relevant curvature profiles. Run the exact enumeration with the analyze_order_fisher.py script in this directory and set --max-n 6.
+
+## Relation to nearby literature
+
+The broad topic of finite-sample information limits in causal sets is already active. In particular, Ghosh (2026) derives Fisher-information and sample-complexity bounds for specific four-dimensional curvature-counting estimators and identifies a channel-rank obstruction for a fixed-orientation chain-abundance family. That work is adjacent but uses a different dimension, geometric target, and observable architecture. The present pilot is a 1+1D local Fisher analysis of the full finite causal-order poset for a polynomial conformal family. This distinction does not establish novelty; a complete comparison is still required.
+
 ## Reproducibility
 
 Run the standard-library Monte Carlo sanity check:
