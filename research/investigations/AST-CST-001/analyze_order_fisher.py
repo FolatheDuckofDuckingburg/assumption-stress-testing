@@ -60,6 +60,42 @@ def poset_key(relative_order: tuple[int, ...], relabelings: tuple[tuple[int, ...
     return 0 if best is None else best
 
 
+
+
+def poset_rank_product_invariant(relative_order: tuple[int, ...]) -> int:
+    """Recover sum(k*pi(k)) from the unlabelled 2D poset invariants."""
+    n = len(relative_order)
+    edges = {
+        (i, j)
+        for i in range(n)
+        for j in range(i + 1, n)
+        if relative_order[i] < relative_order[j]
+    }
+    past = [0] * n
+    future = [0] * n
+    for i, j in edges:
+        future[i] += 1
+        past[j] += 1
+    incomparable = [
+        n - 1 - past[i] - future[i]
+        for i in range(n)
+    ]
+    antichains_of_three = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            for k in range(j + 1, n):
+                if (
+                    (i, j) not in edges
+                    and (i, k) not in edges
+                    and (j, k) not in edges
+                ):
+                    antichains_of_three += 1
+    return (
+        sum((past[i] + 1) ** 2 + (past[i] + 1) * incomparable[i] for i in range(n))
+        + antichains_of_three
+    )
+
+
 def matrix_rank(matrix: list[list[Fraction]]) -> int:
     """Exact Gaussian-elimination rank over the rationals."""
     rows = [row[:] for row in matrix]
