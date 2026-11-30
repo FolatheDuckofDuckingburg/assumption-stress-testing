@@ -188,7 +188,7 @@ Evaluation sets must include negative cases where the correct result is that no 
 - Add carefully scoped symbolic or numerical checks.
 - Validate against known limiting cases and independent calculations.
 
-### RI-05 — Controlled research-direction exploration
+### RI-06 — Controlled research-direction exploration
 - Generate candidate questions from reviewed evidence maps.
 - Require human review and explicit novelty checks.
 
@@ -211,3 +211,37 @@ AST is the parent theoretical-physics research initiative and provides the assum
 ## License
 
 This specification is part of the AST repository and is distributed under the repository's Apache License 2.0, subject to the repository's license file.
+
+
+## Implemented components
+
+| Milestone | Implementation | Current boundary |
+|---|---|---|
+| RI-01 | Literature source registry and metadata connectors | Bibliographic metadata and source identity; no full-text ingestion or truth verification |
+| RI-02 | Provenance-preserving claim and equation candidate extraction | Candidate extraction only; human review remains required |
+| RI-03 | Evidence-linked stress-test reports | Report integrity and referential checks; not a physics engine |
+| RI-04 | Conservative symbolic identity checking | Exact rational-function identities and bounded rational counterexample search for a restricted arithmetic grammar |
+| RI-05 | Provenance-preserving derivation records | Ordered premise/step records and dependency validation; transformations are not yet verified |
+
+### RI-04 — Symbolic identity checking
+
+The RI-04 package is in `ri04-symbolic-verification/`. It accepts a deliberately limited arithmetic syntax, records source/equation provenance and denominator-domain restrictions, and distinguishes exact symbolic identity, an exact rational counterexample, and an undetermined result. The bounded sample search never promotes a failure to find a counterexample into proof.
+
+### RI-05 — Derivation records
+
+The RI-05 package is in `ri05-derivation-records/`. It records premises, ordered derivation steps, dependencies, assumptions, verification states, conclusion steps, and limitations. The validator checks provenance and dependency structure; it does not execute or verify mathematical transformations.
+
+## Longer-term autonomy roadmap
+
+The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. That capability is not implemented by RI-01 through RI-04. Planned research stages include:
+
+- **RI-06 — Controlled research-direction exploration:** generate candidate questions from reviewed theoretical-physics evidence maps and require explicit novelty checks.
+- **RI-07 — Bounded conjecture generation:** generate candidate mathematical statements from reviewed theoretical-physics problems and mark them as conjectures.
+- **RI-08 — Automated falsification and proof search:** combine symbolic checks, numerical exploration, counterexample search, and formal proof adapters with explicit completeness limits.
+- **RI-09 — Discovery orchestration:** manage iterative question generation, derivation, testing, literature comparison, and human review.
+
+A candidate becomes a mathematical result only when its proof or counterexample is established under stated premises. A mathematical result becomes a physical discovery only after its interpretation, correspondence with established physics, and relevant empirical implications have been assessed. Novelty requires a separate literature review. The system must retain abstention and uncertainty states throughout.
+
+## Current status
+
+The current software milestones are research infrastructure. They do not establish a new theorem, a new physical law, or a discovery. All theoretical-physics conclusions remain subject to independent scrutiny.

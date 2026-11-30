@@ -13,6 +13,7 @@ AST's research programme is organized by physical theory and by individually sco
 ## Investigations
 
 - [AST-CST-002 — Hasse Link-Density Scaling in a Fixed 3+1D Causal Diamond](investigations/AST-CST-002/README.md) — derives the central-event square-root link-count asymptotic and tests the Hasse-degree scaling numerically.
+- [AST-CST-001 — Finite-Sample Identifiability from Causal-Order Data](investigations/AST-CST-001/README.md) — exploratory study of finite-sample information in causal-order observations; no novelty claim.
 
 - [AST-GR-001 — Schwarzschild Spacetime](investigations/AST-GR-001/README.md) — planned foundational study of the Schwarzschild solution and its geodesic structure.
 
