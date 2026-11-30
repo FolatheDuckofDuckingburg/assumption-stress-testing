@@ -12,6 +12,8 @@ AST's research programme is organized by physical theory and by individually sco
 
 ## Investigations
 
+- [AST-CST-001 — Finite-Sample Identifiability from Causal-Order Data](investigations/AST-CST-001/README.md) — exploratory study of finite-sample information in causal-order observations; no novelty claim.
+
 - [AST-GR-001 — Schwarzschild Spacetime](investigations/AST-GR-001/README.md) — planned foundational study of the Schwarzschild solution and its geodesic structure.
 
 Only studies with a defined question, methods, and documented work should be treated as active investigations. Listing a topic here does not imply completed research.
