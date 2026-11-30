@@ -201,6 +201,16 @@ Evaluation sets must include negative cases where the correct result is that no 
 - Require explicit hypotheses, domain, proof strategy, counterexample strategy, boundary cases, and correspondence checks.
 - Keep all candidates unproven, machine-unchecked, and novelty-unassessed until separately validated.
 
+### RI-08 — Bounded falsification
+- Search a finite, declared grid of exact rational sample points for counterexamples to supported equalities and inequalities.
+- Record domain assumptions, undefined sample points, search completeness, and counterexample witnesses.
+- Never interpret a finite search without a counterexample as proof.
+
+### RI-07 — Bounded conjecture generation
+- Formulate candidate mathematical statements from reviewed proposals.
+- Require explicit hypotheses, domain, proof strategy, counterexample strategy, boundary cases, and correspondence checks.
+- Keep all candidates unproven, machine-unchecked, and novelty-unassessed until separately validated.
+
 ## Initial technical strategy
 
 Prefer a small, modular Python implementation with typed data models, deterministic validation, and tests. Keep language-model use behind replaceable interfaces. Do not make a particular model provider, vector database, or agent framework a foundational dependency before a concrete requirement is demonstrated.
@@ -233,6 +243,7 @@ This specification is part of the AST repository and is distributed under the re
 | RI-05 | Provenance-preserving derivation records | Ordered premise/step records and dependency validation; transformations are not yet verified |
 | RI-06 | Bounded research-direction generation | Local-model proposals grounded in reviewed evidence; all proposals remain unverified and novelty-unassessed |
 | RI-07 | Bounded conjecture generation | Mathematical conjecture candidates with explicit hypotheses, proof/falsification plans, and no proof or novelty claim |
+| RI-08 | Bounded exact-rational falsification | Finite-grid counterexample search with exact rational arithmetic; no proof from a negative search |
 
 ### RI-04 — Symbolic identity checking
 
@@ -246,11 +257,14 @@ The RI-05 package is in `ri05-derivation-records/`. It records premises, ordered
 
 The RI-06 package is in `ri06-research-directions/`. It uses a replaceable model backend (with a loopback-only Ollama adapter) to propose theoretical-physics questions from reviewed evidence and declared assumptions. Proposal references are checked against the supplied brief. Every output remains an unverified proposal, novelty is not assessed, and a separate literature review is mandatory. The same package now includes a second stage for generating bounded mathematical conjecture candidates from reviewed proposals.
 
+### RI-07 — Bounded conjecture generation
+
+RI-07 adds a structured conjecture-candidate stage to the RI-06 package. Candidates include hypotheses, domain, proof strategy, counterexample strategy, boundary cases, and correspondence checks. Their status remains unproven, their formal expressions are not machine-checked, and novelty remains unassessed.
+
 ## Longer-term autonomy roadmap
 
-The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. Full autonomous proof, falsification, physical validation, and discovery orchestration are not implemented by RI-01 through RI-07. Planned research stages include:
+The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. Full autonomous proof, comprehensive falsification, physical validation, and discovery orchestration are not implemented by RI-01 through RI-08. The next planned stage is:
 
-- **RI-08 — Automated falsification and proof search:** combine symbolic checks, numerical exploration, counterexample search, and formal proof adapters with explicit completeness limits.
 - **RI-09 — Discovery orchestration:** manage iterative question generation, derivation, testing, literature comparison, and human review.
 
 A candidate becomes a mathematical result only when its proof or counterexample is established under stated premises. A mathematical result becomes a physical discovery only after its interpretation, correspondence with established physics, and relevant empirical implications have been assessed. Novelty requires a separate literature review. The system must retain abstention and uncertainty states throughout.
