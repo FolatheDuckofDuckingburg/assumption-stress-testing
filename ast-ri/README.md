@@ -211,3 +211,32 @@ AST is the parent theoretical-physics research initiative and provides the assum
 ## License
 
 This specification is part of the AST repository and is distributed under the repository's Apache License 2.0, subject to the repository's license file.
+
+
+## Implemented components
+
+| Milestone | Implementation | Current boundary |
+|---|---|---|
+| RI-01 | Literature source registry and metadata connectors | Bibliographic metadata and source identity; no full-text ingestion or truth verification |
+| RI-02 | Provenance-preserving claim and equation candidate extraction | Candidate extraction only; human review remains required |
+| RI-03 | Evidence-linked stress-test reports | Report integrity and referential checks; not a physics engine |
+| RI-04 | Conservative symbolic identity checking | Exact rational-function identities and bounded rational counterexample search for a restricted arithmetic grammar |
+
+### RI-04 — Symbolic identity checking
+
+The RI-04 package is in `ri04-symbolic-verification/`. It accepts a deliberately limited arithmetic syntax, records source/equation provenance and denominator-domain restrictions, and distinguishes exact symbolic identity, an exact rational counterexample, and an undetermined result. The bounded sample search never promotes a failure to find a counterexample into proof.
+
+## Longer-term autonomy roadmap
+
+The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. That capability is not implemented by RI-01 through RI-04. Planned research stages include:
+
+- **RI-05 — Derivation records and transformation checking:** represent ordered derivation steps, premises, transformations, and dependencies; verify only transformations supported by explicit rules.
+- **RI-06 — Bounded conjecture generation:** generate candidate mathematical statements from reviewed theoretical-physics problems and mark them as conjectures.
+- **RI-07 — Automated falsification and proof search:** combine symbolic checks, numerical exploration, counterexample search, and formal proof adapters with explicit completeness limits.
+- **RI-08 — Discovery orchestration:** manage iterative question generation, derivation, testing, literature comparison, and human review.
+
+A candidate becomes a mathematical result only when its proof or counterexample is established under stated premises. A mathematical result becomes a physical discovery only after its interpretation, correspondence with established physics, and relevant empirical implications have been assessed. Novelty requires a separate literature review. The system must retain abstention and uncertainty states throughout.
+
+## Current status
+
+The current software milestones are research infrastructure. They do not establish a new theorem, a new physical law, or a discovery. All theoretical-physics conclusions remain subject to independent scrutiny.
