@@ -10,6 +10,7 @@ from .models import (
     ReportValidationError,
     ReviewStatus,
     StressTestReport,
+    manifest_digest,
     validate_report,
 )
 
@@ -23,5 +24,6 @@ __all__ = [
     "ReportValidationError",
     "ReviewStatus",
     "StressTestReport",
+    "manifest_digest",
     "validate_report",
 ]
