@@ -206,6 +206,14 @@ The present central-event calculation uses a fixed finite causal diamond and an 
 
 A separate 2026 Hasse-path curvature proposal states that the expected number of links per element is O(1) in its complexity discussion, while another project note gives a different degree-scaling heuristic. Those statements need to specify their limit and be reconciled with the fixed-volume calculation above before being used in a derivation of path-observable scaling.
 
+## Specific consistency check against the CJ proposal
+
+Alfyorov and Shnyukov's March 2026 paper, *Weyl curvature from the Hasse diagram: a parameter-free bridge formula for causal sets* (DOI: 10.5281/zenodo.19354508), fixes T=1 in its N-scaling study and varies N. In its computational-complexity section it states that, in a 4D Poisson sprinkling, the expected number of links per element is O(1), hence the number of Hasse edges is O(N).
+
+The fixed-diamond continuum-limit calculation above gives a different asymptotic: the average degree is Theta(sqrt(N)), so the expected edge count is Theta(N^(3/2)). The two claims cannot both describe the same fixed-T, increasing-density limit. This is a consistency issue in the complexity assumption, not a demonstrated failure of the measured CJ-curvature relation.
+
+The 2026 paper by Boguñá and Krioukov, *Sampling biases in sprinkled causal sets* (arXiv:2610.03247), is relevant because it writes the link-intensity measure in Milne coordinates and makes the rapidity cutoff explicit. Its noncompact infinite-volume bias result should not be conflated with the finite-diamond continuum limit used here.
+
 ## Limitations and next steps
 
 1. Derive a rigorous uniform lower and upper bound for the bulk-averaged link degree.
