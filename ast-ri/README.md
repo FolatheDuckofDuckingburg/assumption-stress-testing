@@ -206,10 +206,10 @@ Evaluation sets must include negative cases where the correct result is that no 
 - Record domain assumptions, undefined sample points, search completeness, and counterexample witnesses.
 - Never interpret a finite search without a counterexample as proof.
 
-### RI-07 — Bounded conjecture generation
-- Formulate candidate mathematical statements from reviewed proposals.
-- Require explicit hypotheses, domain, proof strategy, counterexample strategy, boundary cases, and correspondence checks.
-- Keep all candidates unproven, machine-unchecked, and novelty-unassessed until separately validated.
+### RI-09 — Human-gated discovery orchestration
+- Coordinate research-direction generation, conjecture generation, and bounded falsification.
+- Require researcher-supplied mathematical context and admissible sample domains.
+- Preserve pending states, provenance, and explicit epistemic limitations.
 
 ## Initial technical strategy
 
