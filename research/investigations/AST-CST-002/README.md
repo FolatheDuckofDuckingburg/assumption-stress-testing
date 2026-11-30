@@ -214,6 +214,44 @@ The fixed-diamond continuum-limit calculation above gives a different asymptotic
 
 The 2026 paper by Boguñá and Krioukov, *Sampling biases in sprinkled causal sets* (arXiv:2610.03247), is relevant because it writes the link-intensity measure in Milne coordinates and makes the rapidity cutoff explicit. Its noncompact infinite-volume bias result should not be conflated with the finite-diamond continuum limit used here.
 
+## Path-count kernel and the remaining CJ obstacle
+
+There is an exact first-moment representation for saturated Hasse paths. For fixed endpoints x<y, define the causal link kernel
+
+\[
+K_\rho(x,y)=
+\mathbf 1_{x\prec y}\,
+\rho\,e^{-\rho V(I(x,y))}.
+\]
+
+For a chain x=z_0 \prec z_1 \prec \cdots \prec z_m=y, the Alexandrov intervals I(z_{j-1},z_j) are pairwise disjoint. Therefore the Poisson empty-interval events are independent, and the probability that every consecutive pair is a link is the product of their link probabilities.
+
+Let causal convolution be
+
+\[
+(A*B)(x,y)=\int_{x\prec z\prec y}A(x,z)B(z,y)\,dV(z).
+\]
+
+Then the expected number of saturated paths from fixed x to fixed y is
+
+\[
+R_\rho(x,y)=\frac1\rho
+\sum_{m\geq1}K_\rho^{*m}(x,y),
+\]
+
+and, conditioning on a sprinkled endpoint y,
+
+\[
+\mathbb E[p_\downarrow(y)]
+=
+1+\int_{D_T\cap J^-(y)}
+\sum_{m\geq1}K_\rho^{*m}(x,y)\,dV(x).
+\]
+
+This representation is a starting point for analysing the path counts. It is not yet a solution for CJ. The CJ observable uses a covariance involving the logarithm of the product of past and future path counts, and a squared *coupled curved-minus-flat response*. Its expectation depends on the joint fluctuations of path counts, including correlations between paths that share vertices or overlap in their empty-interval constraints. The first-moment kernel alone cannot determine those quantities.
+
+**This is the current mathematical wall:** the link-degree asymptotic is controlled, but a closed or tractable expression for the joint second- and higher-order path-count fluctuations in the fixed 4D diamond has not been derived here. Without that, deriving the CJ N-exponent from first principles would be speculation.
+
 ## Limitations and next steps
 
 1. Derive a rigorous uniform lower and upper bound for the bulk-averaged link degree.
