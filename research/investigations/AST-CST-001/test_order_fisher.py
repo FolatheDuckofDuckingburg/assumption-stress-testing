@@ -1,7 +1,9 @@
 import unittest
 from fractions import Fraction
 
-from analyze_order_fisher import analyze
+from itertools import permutations
+
+from analyze_order_fisher import analyze, poset_rank_product_invariant
 
 
 class ExactOrderFisherTests(unittest.TestCase):
@@ -18,6 +20,18 @@ class ExactOrderFisherTests(unittest.TestCase):
                 result = analyze(n)
                 self.assertEqual(result["poset_classes"], poset_count)
                 self.assertEqual(result["fisher_rank"], fisher_rank)
+
+    def test_rank_product_is_recoverable_from_poset(self):
+        for n in range(2, 7):
+            for relative_order in permutations(range(1, n + 1)):
+                with self.subTest(n=n, relative_order=relative_order):
+                    expected = sum(
+                        k * relative_order[k - 1] for k in range(1, n + 1)
+                    )
+                    self.assertEqual(
+                        poset_rank_product_invariant(relative_order),
+                        expected,
+                    )
 
     def test_uv_information_matches_closed_form(self):
         for n in range(2, 7):
