@@ -1,0 +1,38 @@
+name: AST-RI RI-10 conjecture refinement tests
+
+on:
+  pull_request:
+    paths:
+      - "ast-ri/ri10-conjecture-refinement/**"
+      - ".github/workflows/ast-ri-ri10-tests.yml"
+      - "ast-ri/ri06-research-directions/**"
+      - "ast-ri/ri08-falsification/**"
+  push:
+    branches:
+      - main
+      - ast-ri-ri10-conjecture-refinement
+    paths:
+      - "ast-ri/ri10-conjecture-refinement/**"
+      - ".github/workflows/ast-ri-ri10-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install RI-06
+        run: python -m pip install -e ast-ri/ri06-research-directions
+      - name: Install RI-08
+        run: python -m pip install -e ast-ri/ri08-falsification
+      - name: Install RI-10
+        run: python -m pip install -e ast-ri/ri10-conjecture-refinement
+      - name: Run tests
+        working-directory: ast-ri/ri10-conjecture-refinement
+        run: python -m unittest discover -s tests -v
