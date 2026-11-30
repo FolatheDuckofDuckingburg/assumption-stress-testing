@@ -54,6 +54,34 @@ class EquationCheck:
         return json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":"))
 
 
+@dataclass(frozen=True, slots=True)
+class DerivativeCheck:
+    equation_id: str
+    source_id: str
+    locator: str
+    original_expression: str
+    differentiation_variable: str
+    claimed_derivative: str
+    expected_derivative: str
+    input_sha256: str
+    status: IdentityStatus
+    method: str
+    normalized_difference: str
+    domain_restrictions: tuple[str, ...]
+    symbols: tuple[str, ...]
+    counterexample: tuple[tuple[str, str], ...]
+    sympy_version: str
+    limitations: tuple[str, ...]
+
+    def to_dict(self) -> dict:
+        data = asdict(self)
+        data["status"] = self.status.value
+        return data
+
+    def canonical_json(self) -> str:
+        return json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":"))
+
+
 class _ExpressionParser:
     MAX_NODES = 256
     MAX_DEPTH = 32
@@ -233,6 +261,121 @@ def check_equation_identity(
         source_id=source_id,
         locator=locator,
         original_equation=equation_text,
+        input_sha256=digest,
+        status=status,
+        method=method,
+        normalized_difference=sp.sstr(difference),
+        domain_restrictions=restrictions,
+        symbols=symbols,
+        counterexample=counterexample,
+        sympy_version=sp.__version__,
+        limitations=limitations,
+    )
+
+
+def check_derivative_identity(
+    expression_text: str,
+    claimed_derivative: str,
+    *,
+    variable: str,
+    equation_id: str,
+    source_id: str,
+    locator: str,
+    sample_values: Iterable[int] = (-3, -2, -1, 1, 2, 3),
+) -> DerivativeCheck:
+    """Compare a claimed derivative with SymPy's exact derivative.
+
+    Both expressions use RI-04's restricted arithmetic grammar. A symbolic
+    zero establishes equality on the recorded rational-function domain. An
+    exact rational disagreement is a counterexample; no sampled disagreement
+    means only that the result remains undetermined.
+    """
+    for value, label in ((equation_id, "equation_id"), (source_id, "source_id"), (locator, "locator")):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"{label} must be a non-empty string.")
+    if not isinstance(variable, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,31}", variable) or variable.startswith("__"):
+        raise ValueError("variable must be a simple symbol name.")
+
+    expression_parser = _ExpressionParser()
+    claimed_parser = _ExpressionParser()
+    expression = expression_parser.parse(expression_text)
+    claimed = claimed_parser.parse(claimed_derivative)
+    variable_symbol = sp.Symbol(variable)
+    expected = sp.diff(expression, variable_symbol)
+    difference = sp.cancel(expected - claimed)
+
+    symbol_map = dict(expression_parser.symbols)
+    symbol_map.update(claimed_parser.symbols)
+    symbols = tuple(sorted(set(symbol_map) | {variable}))
+    restrictions = tuple(dict.fromkeys(
+        expression_parser.restrictions + claimed_parser.restrictions
+    ))
+    restriction_expressions = (
+        expression_parser.restriction_expressions
+        + claimed_parser.restriction_expressions
+    )
+    input_text = json.dumps(
+        {"expression": expression_text, "variable": variable, "claimed_derivative": claimed_derivative},
+        sort_keys=True, separators=(",", ":"),
+    )
+    digest = hashlib.sha256(input_text.encode("utf-8")).hexdigest()
+    limitations = (
+        "Differentiation is formal and exact only for the accepted arithmetic grammar.",
+        "The result is interpreted on the domain where all recorded denominator restrictions hold.",
+        "A sampled counterexample refutes the claimed identity; failure to find one does not establish it.",
+        "No units, boundary conditions, physical interpretation, or empirical validation are modeled.",
+        "A finite search examines at most 4096 assignments.",
+    )
+
+    if difference == 0:
+        status = IdentityStatus.IDENTICAL
+        method = "exact_symbolic_differentiation_and_rational_cancellation"
+        counterexample: tuple[tuple[str, str], ...] = ()
+    else:
+        status = IdentityStatus.UNDETERMINED
+        method = "exact_rational_sample_search_after_symbolic_differentiation"
+        counterexample = ()
+        raw_values = tuple(itertools.islice(sample_values, 16))
+        if len(raw_values) > 15:
+            raise ValueError("sample_values may contain at most 15 values.")
+        if any(isinstance(value, bool) or not isinstance(value, (int, sp.Integer, sp.Rational)) for value in raw_values):
+            raise ValueError("sample_values must contain integers or exact rational values.")
+        values = tuple(sp.Rational(value) for value in raw_values)
+        if symbols:
+            candidates = itertools.islice(
+                itertools.product(values, repeat=len(symbols)), 4096
+            )
+            for candidate in candidates:
+                assignment = {sp.Symbol(name): value for name, value in zip(symbols, candidate)}
+                try:
+                    expected_value = expected.subs(assignment)
+                    claimed_value = claimed.subs(assignment)
+                except (ZeroDivisionError, ValueError):
+                    continue
+                if not (_is_finite_value(expected_value) and _is_finite_value(claimed_value)):
+                    continue
+                restriction_values = [expr.subs(assignment) for expr in restriction_expressions]
+                if any(not _is_finite_value(value) or value == 0 for value in restriction_values):
+                    continue
+                if expected_value != claimed_value:
+                    status = IdentityStatus.COUNTEREXAMPLE
+                    method = "exact_rational_derivative_counterexample_search"
+                    counterexample = tuple(
+                        (name, str(value)) for name, value in zip(symbols, candidate)
+                    )
+                    break
+        elif difference != 0:
+            status = IdentityStatus.COUNTEREXAMPLE
+            method = "exact_constant_derivative_inequality"
+
+    return DerivativeCheck(
+        equation_id=equation_id,
+        source_id=source_id,
+        locator=locator,
+        original_expression=expression_text,
+        differentiation_variable=variable,
+        claimed_derivative=claimed_derivative,
+        expected_derivative=sp.sstr(expected),
         input_sha256=digest,
         status=status,
         method=method,
