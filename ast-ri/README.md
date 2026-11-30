@@ -196,6 +196,11 @@ Evaluation sets must include negative cases where the correct result is that no 
 - Generate candidate questions from reviewed evidence maps.
 - Require human review and explicit novelty checks.
 
+### RI-07 — Bounded conjecture generation
+- Formulate candidate mathematical statements from reviewed proposals.
+- Require explicit hypotheses, domain, proof strategy, counterexample strategy, boundary cases, and correspondence checks.
+- Keep all candidates unproven, machine-unchecked, and novelty-unassessed until separately validated.
+
 ## Initial technical strategy
 
 Prefer a small, modular Python implementation with typed data models, deterministic validation, and tests. Keep language-model use behind replaceable interfaces. Do not make a particular model provider, vector database, or agent framework a foundational dependency before a concrete requirement is demonstrated.
@@ -227,6 +232,7 @@ This specification is part of the AST repository and is distributed under the re
 | RI-04 | Conservative symbolic and differential verification | Exact rational-function identities, bounded rational counterexample search, and formal derivatives for a restricted arithmetic grammar |
 | RI-05 | Provenance-preserving derivation records | Ordered premise/step records and dependency validation; transformations are not yet verified |
 | RI-06 | Bounded research-direction generation | Local-model proposals grounded in reviewed evidence; all proposals remain unverified and novelty-unassessed |
+| RI-07 | Bounded conjecture generation | Mathematical conjecture candidates with explicit hypotheses, proof/falsification plans, and no proof or novelty claim |
 
 ### RI-04 — Symbolic identity checking
 
@@ -238,14 +244,12 @@ The RI-05 package is in `ri05-derivation-records/`. It records premises, ordered
 
 ### RI-06 — Bounded research-direction generation
 
-The RI-06 package is in `ri06-research-directions/`. It uses a replaceable model backend (with a loopback-only Ollama adapter) to propose theoretical-physics questions from reviewed evidence and declared assumptions. Proposal references are checked against the supplied brief. Every output remains an unverified proposal, novelty is not assessed, and a separate literature review is mandatory.
+The RI-06 package is in `ri06-research-directions/`. It uses a replaceable model backend (with a loopback-only Ollama adapter) to propose theoretical-physics questions from reviewed evidence and declared assumptions. Proposal references are checked against the supplied brief. Every output remains an unverified proposal, novelty is not assessed, and a separate literature review is mandatory. The same package now includes a second stage for generating bounded mathematical conjecture candidates from reviewed proposals.
 
 ## Longer-term autonomy roadmap
 
-The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. Full autonomous proof, falsification, physical validation, and discovery orchestration are not implemented by RI-01 through RI-06. Planned research stages include:
+The long-term objective is a system that can formulate its own theoretical-physics questions, generate conjectures, derive consequences, seek counterexamples, and produce reviewable candidate results. Full autonomous proof, falsification, physical validation, and discovery orchestration are not implemented by RI-01 through RI-07. Planned research stages include:
 
-- **RI-06 — Controlled research-direction exploration:** generate candidate questions from reviewed theoretical-physics evidence maps and require explicit novelty checks.
-- **RI-07 — Bounded conjecture generation:** generate candidate mathematical statements from reviewed theoretical-physics problems and mark them as conjectures.
 - **RI-08 — Automated falsification and proof search:** combine symbolic checks, numerical exploration, counterexample search, and formal proof adapters with explicit completeness limits.
 - **RI-09 — Discovery orchestration:** manage iterative question generation, derivation, testing, literature comparison, and human review.
 
